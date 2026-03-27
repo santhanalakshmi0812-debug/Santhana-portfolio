@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Santhana Lakshmi | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --orange:        #ff6b2b;
+      --orange-deep:   #d94e10;
+      --orange-light:  #ff8c55;
+      --orange-pale:   #fff3ed;
+      --orange-soft:   #ffd8c0;
+      --bg:            #fff8f4;
+      --surface:       #ffffff;
+      --ink:           #1e1412;
+      --ink-mid:       #4a2e22;
+      --muted:         #8a6658;
+      --border:        #f0d8cc;
+      --tag-bg:        #fff0e8;
+      --grad:          linear-gradient(135deg, #ff6b2b 0%, #ff9a5c 60%, #ffb347 100%);
+      --grad-dark:     linear-gradient(135deg, #c94010 0%, #e85520 50%, #ff6b2b 100%);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Nunito',sans-serif; background:var(--bg); color:var(--ink); line-height:1.75; }
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:var(--orange-pale); }
+    ::-webkit-scrollbar-thumb { background:var(--orange-light); border-radius:10px; }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--grad-dark);
+      color:#fff; position:relative; overflow:hidden;
+    }
+    header::before {
+      content:''; position:absolute; top:-100px; right:-80px;
+      width:380px; height:380px; border-radius:50%;
+      background:rgba(255,255,255,0.07); pointer-events:none;
+    }
+    header::after {
+      content:''; position:absolute; bottom:-60px; left:-60px;
+      width:280px; height:280px; border-radius:50%;
+      background:rgba(255,179,71,0.18); pointer-events:none;
+    }
+    .hblob {
+      position:absolute; top:20px; left:30%;
+      width:160px; height:160px; border-radius:50%;
+      background:rgba(255,255,255,0.04); pointer-events:none;
+    }
+    .header-inner {
+      position:relative; z-index:2;
+      display:flex; align-items:center; gap:44px;
+      max-width:900px; margin:0 auto; padding:56px 32px 48px;
+    }
+
+    /* profile photo */
+    .photo-wrap { position:relative; flex-shrink:0; }
+    .photo-ring {
+      width:152px; height:152px; border-radius:50%; padding:4px;
+      background:linear-gradient(135deg,#ffb347,rgba(255,255,255,.4),#ff6b2b);
+      box-shadow:0 8px 36px rgba(0,0,0,.4);
+    }
+    .photo-circle {
+      width:100%; height:100%; border-radius:50%;
+      background:linear-gradient(145deg,#ff9a5c,#ffb347);
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Playfair Display',serif; font-size:3.4rem; color:#fff;
+      overflow:hidden; cursor:pointer; position:relative;
+    }
+    .photo-circle img { width:100%; height:100%; object-fit:cover; border-radius:50%; display:none; }
+    .photo-hover {
+      position:absolute; inset:0; border-radius:50%;
+      background:rgba(0,0,0,.45);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+      opacity:0; transition:opacity .22s; cursor:pointer;
+    }
+    .photo-circle:hover .photo-hover { opacity:1; }
+    .photo-hover span { font-size:.65rem; color:#fff; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .upload-dot {
+      position:absolute; bottom:8px; right:8px;
+      width:36px; height:36px; border-radius:50%;
+      background:var(--orange); border:3px solid #fff;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; box-shadow:0 2px 10px rgba(0,0,0,.3);
+      transition:background .2s;
+    }
+    .upload-dot:hover { background:var(--orange-deep); }
+
+    /* header text */
+    .htext { flex:1; }
+    .role-chip {
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(255,255,255,.15); backdrop-filter:blur(6px);
+      border:1px solid rgba(255,255,255,.25);
+      padding:5px 18px; border-radius:20px;
+      font-size:.84rem; font-weight:700; letter-spacing:.06em; color:#ffe8d8;
+      margin-bottom:14px;
+    }
+    .role-chip::before { content:''; width:7px; height:7px; border-radius:50%; background:#ffb347; flex-shrink:0; }
+    .htext h1 {
+      font-family:'Playfair Display',serif; font-size:3rem; font-weight:700;
+      line-height:1.1; margin-bottom:18px;
+      text-shadow:0 2px 14px rgba(0,0,0,.2);
+    }
+    .meta-row { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:22px; }
+    .meta-chip {
+      display:flex; align-items:center; gap:6px;
+      font-size:.82rem; color:rgba(255,255,255,.82);
+      background:rgba(255,255,255,.1); padding:4px 14px;
+      border-radius:12px; border:1px solid rgba(255,255,255,.15);
+    }
+    .soc-row { display:flex; gap:10px; flex-wrap:wrap; }
+    .soc-pill {
+      display:flex; align-items:center; gap:6px;
+      padding:7px 18px; border-radius:20px;
+      background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22);
+      color:#fff; font-size:.8rem; font-weight:700; text-decoration:none;
+      transition:background .2s;
+    }
+    .soc-pill:hover { background:rgba(255,255,255,.25); }
+    @media(max-width:640px){
+      .header-inner { flex-direction:column; text-align:center; padding:36px 20px 32px; gap:24px; }
+      .meta-row,.soc-row { justify-content:center; }
+      .htext h1 { font-size:2.1rem; }
+      .photo-ring { width:124px; height:124px; }
+    }
+
+    /* ── NAV ── */
+    nav {
+      background:var(--surface);
+      border-bottom:2px solid var(--orange-soft);
+      position:sticky; top:0; z-index:100;
+      box-shadow:0 2px 18px rgba(255,107,43,.1);
+    }
+    nav ul { list-style:none; display:flex; justify-content:center; overflow-x:auto; }
+    nav ul li a {
+      display:block; padding:14px 17px;
+      font-size:.78rem; letter-spacing:.1em; text-transform:uppercase;
+      font-weight:700; color:var(--muted); text-decoration:none;
+      border-bottom:3px solid transparent; white-space:nowrap;
+      transition:color .2s,border-color .2s;
+    }
+    nav ul li a:hover { color:var(--orange); border-bottom-color:var(--orange); }
+
+    /* ── MAIN ── */
+    main { max-width:860px; margin:0 auto; padding:0 24px; }
+    section { padding:64px 0; border-bottom:1px solid var(--border); animation:fadeUp .5s ease both; }
+    section:last-child { border-bottom:none; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+    /* section heading */
+    .sh { display:flex; align-items:center; gap:14px; margin-bottom:32px; }
+    .sh .pill {
+      background:var(--grad); color:#fff;
+      font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+      padding:5px 16px; border-radius:20px; white-space:nowrap; flex-shrink:0;
+    }
+    .sh h2 { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:700; white-space:nowrap; }
+    .sh .ln { flex:1; height:2px; background:linear-gradient(to right,var(--orange-soft),transparent); }
+
+    /* ── PROFILE CARD ── */
+    .pcard {
+      display:flex; gap:28px; align-items:center;
+      background:linear-gradient(135deg,#fff8f4 0%,#fff 60%,#fff3ed 100%);
+      border:1.5px solid var(--orange-soft); border-radius:16px; padding:28px 32px;
+      box-shadow:0 4px 24px rgba(255,107,43,.1);
+    }
+    .pcard-photo {
+      width:92px; height:92px; border-radius:50%; flex-shrink:0;
+      background:var(--grad); display:flex; align-items:center; justify-content:center;
+      font-family:'Playfair Display',serif; font-size:2.1rem; color:#fff;
+      overflow:hidden; border:3px solid var(--orange-soft);
+    }
+    .pcard-photo img { width:100%; height:100%; object-fit:cover; border-radius:50%; display:none; }
+    .pcard-body h3 { font-family:'Playfair Display',serif; font-size:1.35rem; font-weight:700; margin-bottom:2px; }
+    .pcard-body .psub { font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--orange); margin-bottom:10px; }
+    .pcard-body p { font-size:.9rem; color:var(--muted); line-height:1.65; }
+    .plinks { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .plinks a {
+      display:flex; align-items:center; gap:5px;
+      padding:5px 14px; border-radius:20px;
+      border:1.5px solid var(--orange-soft); background:var(--orange-pale);
+      color:var(--orange-deep); font-size:.78rem; font-weight:700; text-decoration:none;
+      transition:background .2s;
+    }
+    .plinks a:hover { background:var(--orange-soft); }
+    @media(max-width:600px){ .pcard{flex-direction:column;text-align:center;} .plinks{justify-content:center;} }
+
+    /* ── ABOUT ── */
+    .abt p { font-size:1.02rem; line-height:1.88; }
+    .abt p+p { margin-top:14px; }
+    .abt strong { color:var(--orange-deep); }
+
+    /* ── OBJECTIVE ── */
+    blockquote {
+      border-left:4px solid var(--orange);
+      background:linear-gradient(to right,var(--orange-pale),#fff);
+      padding:20px 26px; border-radius:0 12px 12px 0;
+      font-size:1rem; font-style:italic; line-height:1.85; color:var(--ink-mid);
+    }
+
+    /* ── EDUCATION ── */
+    .edu {
+      background:var(--surface); border:1.5px solid var(--border); border-radius:14px;
+      padding:24px 28px; display:flex; gap:20px; align-items:flex-start;
+      box-shadow:0 2px 14px rgba(255,107,43,.07); position:relative; overflow:hidden;
+    }
+    .edu::before {
+      content:''; position:absolute; top:0; left:0; bottom:0;
+      width:4px; background:var(--grad); border-radius:4px 0 0 4px;
+    }
+    .edu-ico {
+      width:48px; height:48px; background:var(--orange-pale); border-radius:10px;
+      display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    }
+    .edu-body h3 { font-family:'Playfair Display',serif; font-size:1.25rem; font-weight:700; }
+    .edu-body p { font-size:.88rem; color:var(--muted); margin-top:4px; }
+    .edu-badge {
+      display:inline-block; margin-top:10px; padding:4px 14px;
+      background:var(--orange-pale); border:1.5px solid var(--orange-soft);
+      border-radius:20px; font-size:.78rem; color:var(--orange-deep); font-weight:700;
+    }
+
+    /* ── SKILLS ── */
+    .sg { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    @media(max-width:560px){ .sg{grid-template-columns:1fr;} }
+    .sg-group h3 { font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:14px; font-weight:700; }
+    .stags { display:flex; flex-wrap:wrap; gap:8px; }
+    .stag {
+      padding:6px 16px; background:var(--tag-bg); border:1.5px solid var(--orange-soft);
+      border-radius:20px; font-size:.86rem; font-weight:500; color:var(--ink);
+    }
+    .stag.tech { background:var(--orange-pale); border-color:#ffc4a0; color:var(--orange-deep); font-weight:700; }
+
+    /* ── PROJECTS ── */
+    .pgrid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    @media(max-width:560px){ .pgrid{grid-template-columns:1fr;} }
+    .pc {
+      background:var(--surface); border:1.5px solid var(--border); border-radius:14px;
+      padding:26px; position:relative; overflow:hidden;
+      transition:box-shadow .22s,transform .22s;
+    }
+    .pc:hover { box-shadow:0 10px 36px rgba(255,107,43,.16); transform:translateY(-3px); }
+    .pc::before { content:''; position:absolute; top:0;left:0;right:0; height:4px; background:var(--grad); }
+    .pnum { font-family:'Playfair Display',serif; font-size:2.6rem; font-weight:700; color:var(--orange-soft); line-height:1; margin-bottom:10px; }
+    .pc h3 { font-family:'Playfair Display',serif; font-size:1.18rem; font-weight:700; margin-bottom:8px; }
+    .pc p { font-size:.86rem; color:var(--muted); line-height:1.65; }
+    .ptag { display:inline-block; margin-top:14px; padding:3px 12px; border-radius:6px; background:var(--orange-pale); font-size:.74rem; color:var(--orange-deep); font-weight:700; }
+
+    /* ── ACHIEVEMENTS ── */
+    .ai { display:flex; gap:16px; align-items:flex-start; padding:16px 0; border-bottom:1px solid var(--border); }
+    .ai:last-child { border-bottom:none; }
+    .adot { width:10px; height:10px; border-radius:50%; background:var(--orange); margin-top:7px; flex-shrink:0; box-shadow:0 0 0 3px var(--orange-soft); }
+    .ai p { font-size:.95rem; font-weight:600; }
+    .ai span { font-size:.8rem; color:var(--muted); display:block; margin-top:2px; }
+
+    /* ── CONTACT ── */
+    .cbox {
+      background:var(--grad-dark); border-radius:16px; padding:40px 36px;
+      display:flex; gap:28px; flex-wrap:wrap; justify-content:center;
+      box-shadow:0 8px 36px rgba(255,107,43,.28);
+    }
+    .ci { display:flex; align-items:center; gap:14px; }
+    .cico {
+      width:46px; height:46px; border-radius:50%;
+      background:rgba(255,255,255,.15);
+      display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    }
+    .ci .clbl { font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:rgba(255,255,255,.5); }
+    .ci .cval { font-size:.92rem; color:#fff; font-weight:500; }
+
+    /* ── FOOTER ── */
+    footer { text-align:center; padding:28px 24px; font-size:.82rem; color:var(--muted); }
+    footer span { color:var(--orange); font-weight:700; }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="hblob"></div>
+  <div class="header-inner">
+
+    <!-- Profile Photo -->
+    <div class="photo-wrap">
+      <div class="photo-ring">
+        <div class="photo-circle" id="photoCircle" onclick="document.getElementById('photoUp').click()">
+          <img id="hImg" src="" alt="Santhana Lakshmi"/>
+          <span id="hInit">SL</span>
+          <div class="photo-hover">
+            <svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Upload Photo</span>
+          </div>
+        </div>
+      </div>
+      <div class="upload-dot" onclick="document.getElementById('photoUp').click()" title="Upload photo">
+        <svg width="16" height="16" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </div>
+      <input type="file" id="photoUp" accept="image/*" style="display:none" onchange="applyPhoto(event)"/>
+    </div>
+
+    <!-- Text -->
+    <div class="htext">
+      <div class="role-chip">BCA Student &nbsp;·&nbsp; Aspiring Web Developer</div>
+      <h1>Santhana Lakshmi</h1>
+      <div class="meta-row">
+        <span class="meta-chip">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2"/></svg>
+          Chennai, Tamil Nadu
+        </span>
+        <span class="meta-chip">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 012 2 2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          +91 87788 32150
+        </span>
+        <span class="meta-chip">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          santhanalakshmi0812@gmail.com
+        </span>
+      </div>
+      <div class="soc-row">
+        <a href="https://linkedin.com/in/santhanalakshmi" target="_blank" class="soc-pill">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/santhanalakshmi" target="_blank" class="soc-pill">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          GitHub
+        </a>
+        <a href="mailto:santhanalakshmi0812@gmail.com" class="soc-pill">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email Me
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <ul>
+    <li><a href="#profile">Profile</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#objective">Objective</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- PROFILE -->
+  <section id="profile">
+    <div class="sh"><span class="pill">Who I Am</span><h2>My Profile</h2><span class="ln"></span></div>
+    <div class="pcard">
+      <div class="pcard-photo" id="cardPhoto">
+        <img id="cImg" src="" alt=""/>
+        <span id="cInit">SL</span>
+      </div>
+      <div class="pcard-body">
+        <h3>Santhana Lakshmi</h3>
+        <div class="psub">BCA Student &nbsp;·&nbsp; Web Developer &nbsp;·&nbsp; Chennai</div>
+        <p>A motivated and creative BCA student from Chennai with a genuine passion for front-end web development and digital design. I enjoy bringing ideas to life through clean, structured code and believe that creativity and technology go hand in hand.</p>
+        <div class="plinks">
+          <a href="mailto:santhanalakshmi0812@gmail.com">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email
+          </a>
+          <a href="tel:+918778832150">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 012 2 2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>Call
+          </a>
+          <a href="https://linkedin.com/in/santhanalakshmi" target="_blank">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn
+          </a>
+          <a href="https://github.com/santhanalakshmi" target="_blank">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sh"><span class="pill">Get to Know Me</span><h2>About Me</h2><span class="ln"></span></div>
+    <div class="abt">
+      <p>Hello! I'm <strong>Santhana Lakshmi</strong>, a passionate BCA (Bachelor of Computer Applications) student based in Chennai, Tamil Nadu. I'm in my second year, exploring the exciting world of computers, programming, and web technology.</p>
+      <p>I enjoy building things for the web and have a keen interest in front-end development. I love turning ideas into simple, clean web pages using HTML and CSS. Beyond academics, I have a creative side that I express through art — and I believe that a blend of creativity and technical skills makes for a truly well-rounded developer.</p>
+    </div>
+  </section>
+
+  <!-- OBJECTIVE -->
+  <section id="objective">
+    <div class="sh"><span class="pill">My Goal</span><h2>Career Objective</h2><span class="ln"></span></div>
+    <blockquote>
+      To establish myself as a skilled and innovative Web Developer by continuously learning and applying modern technologies. I aim to contribute meaningfully to the IT industry, build user-friendly digital experiences, and grow both personally and professionally in a dynamic and collaborative environment.
+    </blockquote>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sh"><span class="pill">Academics</span><h2>Education</h2><span class="ln"></span></div>
+    <div class="edu">
+      <div class="edu-ico">
+        <svg width="24" height="24" fill="none" stroke="#ff6b2b" stroke-width="1.8" viewBox="0 0 24 24">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3.33 1.67 8.67 1.67 12 0v-5"/>
+        </svg>
+      </div>
+      <div class="edu-body">
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <p>XYZ Arts and Science College, Chennai, Tamil Nadu</p>
+        <p style="margin-top:4px;font-size:.85rem;">Affiliated to a Recognized University &nbsp;|&nbsp; Expected Graduation: 2026</p>
+        <span class="edu-badge">2023 – 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sh"><span class="pill">What I Know</span><h2>Skills</h2><span class="ln"></span></div>
+    <div class="sg">
+      <div class="sg-group">
+        <h3>Technical Skills</h3>
+        <div class="stags">
+          <span class="stag tech">HTML5</span>
+          <span class="stag tech">CSS3</span>
+          <span class="stag tech">JavaScript</span>
+          <span class="stag tech">Web Design</span>
+        </div>
+      </div>
+      <div class="sg-group">
+        <h3>Personal Skills</h3>
+        <div class="stags">
+          <span class="stag">Creativity</span>
+          <span class="stag">Communication</span>
+          <span class="stag">Team Player</span>
+          <span class="stag">Quick Learner</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sh"><span class="pill">My Work</span><h2>Projects</h2><span class="ln"></span></div>
+    <div class="pgrid">
+      <div class="pc">
+        <div class="pnum">01</div>
+        <h3>Student Marks Table</h3>
+        <p>A structured HTML project displaying student marks in a well-organized table format. Includes subject names, scores, and totals styled with clean CSS for a neat, readable layout.</p>
+        <span class="ptag">HTML · CSS</span>
+      </div>
+      <div class="pc">
+        <div class="pnum">02</div>
+        <h3>Lippan Art Designs</h3>
+        <p>A creative showcase page for the traditional Indian folk art of Lippan. Blends visual presentation of artwork with thoughtful web design — where art meets technology.</p>
+        <span class="ptag">HTML · CSS · Design</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="sh"><span class="pill">Milestones</span><h2>Achievements</h2><span class="ln"></span></div>
+    <div class="ai">
+      <div class="adot"></div>
+      <div><p>Participated in the College-Level Web Design Competition</p><span>Department of Computer Applications · 2024</span></div>
+    </div>
+    <div class="ai">
+      <div class="adot"></div>
+      <div><p>Completed an Online Certificate Course in Front-End Web Development</p><span>Self-Learning · 2023</span></div>
+    </div>
+    <div class="ai">
+      <div class="adot"></div>
+      <div><p>Active participant in college cultural and art events</p><span>Lippan Art &amp; Craft Exhibition · 2024</span></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sh"><span class="pill">Reach Out</span><h2>Contact</h2><span class="ln"></span></div>
+    <div class="cbox">
+      <div class="ci">
+        <div class="cico"><svg width="18" height="18" fill="none" stroke="#fff" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 012 2 2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <div><div class="clbl">Phone</div><div class="cval">+91 87788 32150</div></div>
+      </div>
+      <div class="ci">
+        <div class="cico"><svg width="18" height="18" fill="none" stroke="#fff" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="clbl">Email</div><div class="cval">santhanalakshmi0812@gmail.com</div></div>
+      </div>
+      <div class="ci">
+        <div class="cico"><svg width="18" height="18" fill="none" stroke="#fff" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+        <div><div class="clbl">Location</div><div class="cval">Chennai, Tamil Nadu</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2024 <span>Santhana Lakshmi</span> &nbsp;·&nbsp; Crafted with passion 🧡</p>
+</footer>
+
+<script>
+function applyPhoto(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const src = e.target.result;
+    // Header
+    const hImg = document.getElementById('hImg');
+    const hInit = document.getElementById('hInit');
+    hImg.src = src; hImg.style.display = 'block'; hInit.style.display = 'none';
+    // Profile card
+    const cImg = document.getElementById('cImg');
+    const cInit = document.getElementById('cInit');
+    cImg.src = src; cImg.style.display = 'block'; cInit.style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>
